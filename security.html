@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hindsight – Security policy</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<header><div class="logo">H</div><h1>Security policy</h1></header>
+<nav><a href="./">Home &amp; support</a><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of service</a><a href="security.html">Security</a></nav>
+<p class="updated">Effective 21 December 2026</p>
+
+<p>Hindsight is a Forge app that runs on Atlassian's platform. It has no servers, database or file storage of its
+own, and it makes no requests to hosts outside Atlassian.</p>
+<ul>
+<li><b>Access:</b> every Jira, Confluence and Teamwork Graph call runs as the signed-in user, so Hindsight can only
+read or change what that user already can.</li>
+<li><b>Secrets:</b> Hindsight doesn't ask for, read or store API tokens, personal access tokens or passwords.</li>
+<li><b>Writes:</b> Hindsight writes only when a user clicks a button or asks the Rovo agent: a pre-mortem page, its
+labels, "Prevent:" tasks under an epic, a link from the epic, and optional demo data.</li>
+<li><b>Logs:</b> Hindsight logs only the action name, an error category, an HTTP status code and a retry number. It does not log
+page content, work item text or what users type.</li>
+<li><b>Dependencies:</b> the app uses Atlassian's Forge packages (@forge/api, @forge/bridge, @forge/react,
+@forge/resolver) and React. We update them when Atlassian ships security fixes.</li>
+</ul>
+
+<h2>Reporting a vulnerability</h2>
+<p>Open an issue that only says you have a security report, with no details, and we will set up a private channel. We acknowledge within 3 business days and keep you updated until
+it is fixed. Please don't disclose it publicly before then.</p>
+</main>
+</body>
+</html>

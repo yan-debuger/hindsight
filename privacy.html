@@ -9,8 +9,8 @@
 <body>
 <main>
 <header><div class="logo">H</div><h1>Privacy policy</h1></header>
-<nav><a href="./">Home &amp; support</a><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of service</a></nav>
-<p class="updated">Effective 6 December 2026</p>
+<nav><a href="./">Home &amp; support</a><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of service</a><a href="security.html">Security</a></nav>
+<p class="updated">Effective 21 December 2026</p>
 
 <p>This policy explains how the Hindsight app ("Hindsight", "we") handles data when it is installed on an
 Atlassian Cloud site.</p>
@@ -21,20 +21,37 @@ servers outside Atlassian, and we do not operate any servers or databases of our
 
 <h2>What data Hindsight reads</h2>
 <p>When a user opens Hindsight or asks the Hindsight Rovo agent or MCP tools a question, Hindsight reads, on behalf
-of that user and only with that user's permissions: Jira issues (summaries, descriptions, labels, statuses,
-comments and people fields), Confluence pages (such as retrospectives and project briefs) and their labels, and
+of that user and only with that user's permissions: Jira issues (summaries, descriptions, labels, statuses
+and people fields), Confluence pages (such as retrospectives and project briefs) and their labels, and
 Atlassian Teamwork Graph relationships between people, pages and issues. It never shows a user anything that user
 could not already see.</p>
 
 <h2>What data Hindsight writes</h2>
 <p>Only when a user clicks a button or asks for it, Hindsight creates content in the user's own site: a Confluence
 pre-mortem page, Jira tasks for high risks, links between them, and (if the user chooses <i>Load demo data</i>)
-a fictional sample Jira project and Confluence space.</p>
+fictional sample Jira project and Confluence space.</p>
 
 <h2>What data Hindsight stores</h2>
 <p>None outside your site. Hindsight keeps no copy of your Jira or Confluence content; each analysis is computed
-on request and discarded. It does not use Forge storage, cookies, analytics or tracking, and it does not use any
-large language model or send your content to one.</p>
+on request and discarded. It does not use Forge storage, cookies, analytics or tracking. Hindsight makes no calls
+to a large language model of its own; if you use the Hindsight Rovo agent, Atlassian Rovo writes the chat answer
+from the evidence Hindsight returns, under Atlassian's own terms.</p>
+
+<h2>Where data lives</h2>
+<p>Everything Hindsight reads stays in Atlassian's cloud, and the pages and work items it writes are stored in your
+own Jira and Confluence site, in that site's data residency location.</p>
+
+<h2>MCP clients</h2>
+<p>If a site admin turns on "Expose tools to MCP-compatible apps" for Hindsight, a user can connect an MCP client
+(for example an AI coding assistant) with their own Atlassian account. When that client calls a Hindsight tool, the
+result is sent to that client: project names, quotes from retrospectives, links, and the names of people who handled
+past problems, limited to what that user can see. Hindsight does not send this data anywhere else. The MCP client
+you choose has its own terms and privacy policy.</p>
+
+<h2>Logs</h2>
+<p>Forge keeps short-lived app logs that Atlassian hosts. Hindsight logs only the action name, an error category,
+an HTTP status code and a retry number, never page content, work item text or what users type. The developer can read these logs only
+if your site admin allows log access in Atlassian Administration.</p>
 
 <h2>Sharing</h2>
 <p>We do not sell, rent or share any data. Atlassian may collect operational logs and metrics for Forge apps as
@@ -46,7 +63,7 @@ Atlassian Administration.</p>
 your site are ordinary Jira and Confluence content that you can keep or delete.</p>
 
 <h2>Contact</h2>
-<p>Questions about this policy: <a href="https://github.com/yan-debuger/hindsight/issues">github.com/yan-debuger/hindsight/issues</a>.</p>
+<p>Questions about this policy or your data: open an issue at <a href="https://github.com/yan-debuger/hindsight/issues">github.com/yan-debuger/hindsight/issues</a>. Please don't post confidential page content in a public issue.</p>
 </main>
 </body>
 </html>

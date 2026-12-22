@@ -10,3 +10,4 @@ p, li { color: var(--muted); }
 a { color: var(--accent); }
 nav { margin: 16px 0 32px; padding-bottom: 16px; border-bottom: 1px solid var(--line); display:flex; gap:20px; }
 .updated { font-size: 14px; }
+h3 { font-size: 16px; margin: 20px 0 4px; }

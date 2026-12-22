@@ -9,25 +9,54 @@
 <body>
 <main>
 <header><div class="logo">H</div><h1>Hindsight</h1></header>
-<nav><a href="./">Home &amp; support</a><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of service</a></nav>
+<nav><a href="./">Home &amp; support</a><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of service</a><a href="security.html">Security</a></nav>
 
 <p>Hindsight is a Forge app for Jira and Confluence. It reads your team's past retrospectives and Jira history,
 finds the projects most similar to the one you are starting, and turns what went wrong last time into a cited
 pre-mortem: each risk comes with likelihood, impact, quoted evidence, a link to the source, a prevention step and a
-suggested owner. It is available as a Confluence macro, a Jira project page, a Rovo agent and an MCP server.</p>
+suggested owner. It is available as a Confluence macro, a Jira project page, a Rovo agent and MCP tools.</p>
 
 <h2>Support</h2>
-<p>Open an issue at <a href="https://github.com/yan-debuger/hindsight/issues">github.com/yan-debuger/hindsight/issues</a>.
-Please include your site's product (Jira or Confluence), what you clicked, and the message you saw. Do not include
-personal data or confidential page content in public issues. We aim to reply within 3 business days.</p>
+<p>Open an issue at <a href="https://github.com/yan-debuger/hindsight/issues">github.com/yan-debuger/hindsight/issues</a>.</p>
+<p>We aim to reply within 3 business days.</p>
+<p>Please include whether you were in Jira, Confluence, Rovo or an MCP client, what you clicked, and the message you
+saw. Don't include personal data or confidential page content in a public issue.</p>
+<p>Security issues: open an issue that only says you have a security report, with no details, and we will set up a private channel (see the <a href="security.html">security
+policy</a>). Please don't report them in public issues.</p>
 
 <h2>Getting started</h2>
 <ol>
-<li>Install Hindsight on your Atlassian Cloud site (Jira and Confluence).</li>
-<li>In Jira, open a project and choose <b>Hindsight</b> in the project navigation, or open <b>Apps → Hindsight</b>.</li>
-<li>Pick the epic that represents your new project. To try it with sample data, click <b>Load demo data</b>.</li>
-<li>In Rovo, chat with the <b>Hindsight</b> agent: "What is most likely to go wrong with Spring Launch 2027?"</li>
+<li>Open the install link, pick your site and install Hindsight on Jira. Open the link again and install it on Confluence. It needs both: past projects are Jira epics, and the lessons come from Confluence retrospectives. Because it reads the Teamwork Graph, installing needs an organization admin.</li>
+<li>In Jira, open <b>Apps → Hindsight</b>, or open a project and choose <b>Hindsight</b> in the project navigation.</li>
+<li>Pick the epic for the project you're starting. To try it with sample data, click <b>Load demo data</b> first (needs a site admin, because it creates a Jira project and a Confluence space).</li>
+<li>On any Confluence page, insert the <b>Hindsight Risk Radar</b> macro to show the radar there.</li>
+<li>In Rovo chat, choose the <b>Hindsight</b> agent and ask "What is most likely to go wrong with &lt;your project&gt;?"</li>
 </ol>
+
+<h2>Common questions</h2>
+<h3>Which pages does Hindsight read?</h3>
+<p>Confluence pages labeled <i>retrospective</i>, <i>retro</i>, <i>postmortem</i>, <i>post-mortem</i>,
+<i>lessons-learned</i> or <i>project-retrospective</i>, or with "retrospective" or "post-mortem" in the title. It reads
+sections with headings like "What went wrong", "What didn't go well", "Challenges" or "Pain points", and action items
+under "Next time", "Action items" or "Lessons learned". Write "Owner: name" after an action item to get owner
+suggestions.</p>
+<h3>How does it link a retrospective to a Jira epic?</h3>
+<p>Put the epic's key (for example ABC-12) in the retrospective, best in a table row named "Jira epic". A row named
+"Team" (names separated by commas) helps Hindsight match projects by people.</p>
+<h3>My new retrospective doesn't show up.</h3>
+<p>Confluence search takes about a minute to index a new page. Wait a minute and click Refresh.</p>
+<h3>Does Hindsight use generative AI?</h3>
+<p>The radar and the pre-mortem page are built by rule-based code. In Rovo chat, Rovo writes the answer from the
+evidence Hindsight returns. Hindsight makes no LLM calls of its own.</p>
+<h3>Where is my data stored?</h3>
+<p>Hindsight stores nothing. It reads Jira and Confluence as you and writes only the pages and tasks you ask for,
+into your own site.</p>
+<h3>How do I use the MCP tools?</h3>
+<p>A site admin opens Atlassian Administration → Connected apps → Hindsight and turns on "Expose tools to
+MCP-compatible apps". Then add <code>https://mcp.atlassian.com/forge/55a1a416-0e5e-49a8-8c85-74f7bbf02b07</code> to your MCP client as an HTTP server and sign in with your
+Atlassian account.</p>
+<h3>How do I remove it?</h3>
+<p>Uninstall Hindsight from your site's app management page. Pages and tasks it created stay until you delete them.</p>
 </main>
 </body>
 </html>
